@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encryption App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Encryption Application</h1>
+        
+        <div class="encryption-container">
+            <div class="section encrypt-section">
+                <h2>Message to Encrypt</h2>
+                <textarea id="encrypt-input" placeholder="Enter message to encrypt"></textarea>
+                
+                <div class="key-container">
+                    <label for="encryption-key">Encryption Key:</label>
+                    <input type="text" id="encryption-key" placeholder="Enter encryption key">
+                </div>
+                
+                <!-- RSA Key Type Selection (hidden by default) -->
+                <div class="key-type-container" id="encryption-key-type-container" style="display: none;">
+                    <label for="encryption-key-type">Key Type:</label>
+                    <select id="encryption-key-type">
+                        <option value="own_public">Own Public Key</option>
+                        <option value="own_private">Own Private Key</option>
+                        <option value="external_public">External Public Key</option>
+                    </select>
+                </div>
+                
+                <div class="button-container">
+                    <button id="encrypt-btn">Encrypt</button>
+                    <button id="copy-encryption-btn">Copy Encryption</button>
+                </div>
+                
+                <h2>Encrypted Result</h2>
+                <div class="result-container">
+                    <textarea id="encrypt-result" readonly></textarea>
+                </div>
+            </div>
+            
+            <div class="section decrypt-section">
+                <h2>Message to Decrypt</h2>
+                <textarea id="decrypt-input" placeholder="Enter message to decrypt"></textarea>
+                
+                <div class="key-container">
+                    <label for="decryption-key">Decryption Key:</label>
+                    <input type="text" id="decryption-key" placeholder="Enter decryption key">
+                </div>
+                
+                <!-- RSA Key Type Selection (hidden by default) -->
+                <div class="key-type-container" id="decryption-key-type-container" style="display: none;">
+                    <label for="decryption-key-type">Key Type:</label>
+                    <select id="decryption-key-type">
+                        <option value="own_private">Own Private Key</option>
+                        <option value="own_public">Own Public Key</option>
+                        <option value="external_private">External Private Key</option>
+                    </select>
+                </div>
+                
+                <div class="button-container">
+                    <button id="decrypt-btn">Decrypt</button>
+                    <button id="copy-decryption-btn">Copy Decryption</button>
+                </div>
+                
+                <h2>Decrypted Result</h2>
+                <div class="result-container">
+                    <textarea id="decrypt-result" readonly></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <div class="algorithm-container">
+            <label for="algorithm">Choose Algorithm:</label>
+            <select id="algorithm">
+                <option value="otp">One-time Pad (OTP)</option>
+                <option value="3des">3DES</option>
+                <option value="aes">AES</option>
+                <option value="rsa">RSA</option>
+            </select>
+        </div>
+    </div>
+    
+    <div id="notification-container"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html> 
